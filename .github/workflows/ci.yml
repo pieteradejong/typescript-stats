@@ -1,26 +1,23 @@
-name: ESLint CI
+name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ main ]
 
+permissions:
+  contents: read
+
+# D108: CI runs the repo's own ./test.sh: deps, secrets, shell, tsc --noEmit and a scratch
+# compile. Replaces an ESLint job whose .eslintrc.js never existed.
 jobs:
-  eslint:
-    name: Run eslint scanning
-    runs-on: ubuntu-latest
+  test-sh:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Install ESLint
-        run: |
-          npm install eslint@8.10.0
-          npm install @microsoft/eslint-formatter-sarif@2.1.7
-
-      - name: Run ESLint
-        run: npx eslint .
-          --config .eslintrc.js
-          --ext .js,.jsx,.ts,.tsx
-          --format @microsoft/eslint-formatter-sarif
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Test suite
+        run: ./test.sh
