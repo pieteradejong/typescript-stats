@@ -9,6 +9,7 @@ All notable changes to this project are documented here, in
 
 - CI runs `./test.sh` (type check and compile) instead of an ESLint job (D108); dependencies are
   pinned exactly.
+- `test.sh` runs on the verbose runner (dotfiles D111): preamble, [n/N] steps, last output lines, state emoji; `-v` streams (default under CI), `-q`, `--list`, `<step>`, `NO_EMOJI=1`.
 
 ### Fixed
 
